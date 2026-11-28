@@ -60,10 +60,12 @@ part they concern lit up.
 **Type.** Newsreader (editorial serif) for display, Instrument Sans for text.
 
 **Hero (blue).** Dr. Firoz's portrait is a cut out with no frame or backdrop,
-made from his headshot with a background removal model. It stands on the dark
-band below the hero, with a soft shadow and a slight sideways drift that follows
-the pointer. The name tag sits on the shirt at full desktop width, and above the
-portrait below 1240px, where it would otherwise cover the face.
+made from his headshot with a background removal model. It is large and sits at
+the top right of the hero, directly under the header, filling the hero's height
+up to the height of the screen so the whole face is visible on a short laptop
+screen. Its sides and lower edge fade into the page, so no edge of the photo
+shows, and it drifts slightly sideways with the pointer. The name tag sits on
+the shirt. On phones the portrait comes first, above the heading.
 
 **Motion.** Preloader with the logo; line by line masked headline reveal; the scroll drawn tract line and its off shoot;
 word by word reveal on the passage sentence; counters; magnetic buttons; an
@@ -129,13 +131,15 @@ now use.
 
 **Photographs (blue).** The clinic's own photographs, supplied on 25 November
 2026, are in `assets/img/` with descriptive names (`firoz-portrait.jpg`,
-`endoscopy-team.jpg`, `fibroscan-exam.jpg` and so on); the hero uses
+`endoscopy-team.jpg`, `theatre-greens.jpg` and so on); the hero uses
 `firoz-cutout.webp`. The originals are kept in `Client photos/`, which git
-ignores. Where no real photograph fits yet, a generated image remains: the
-first visit section of the consultation page, the oesophageal pH and point of
-care ultrasound pages, the irritable bowel and inflammatory bowel disease pages,
-and some rows and cards on Conditions & care. Real photographs of a
-consultation with a patient would replace most of them.
+ignores. The two photographs showing a member of the clinic team at the
+FibroScan machine were removed at the client's request (28 November 2026) and
+are not used anywhere. Where no real photograph fits yet, a generated image
+remains, mostly consultation scenes on the service, condition and consultation
+pages. Real photographs of a consultation with a patient would replace most of
+them. Tall photographs in wide frames are anchored to the top with
+`object-position`, so heads are never cut off.
 
 **Placeholders to replace:**
 

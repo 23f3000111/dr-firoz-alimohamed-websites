@@ -265,34 +265,41 @@ button{font:inherit;color:inherit}
 .hero__meta b{display:block;font-family:var(--f-d);font-size:clamp(1.5rem,3vw,2rem);font-weight:500;
   color:var(--brand);letter-spacing:-.03em;line-height:1}
 
-/* the portrait is a cut out with no frame or backdrop; it stands on the band below,
-   and its shadow and the pointer drift give it depth */
-.hero__fig{position:relative;width:100%;max-width:min(36rem,74vh);margin-left:auto;align-self:end;
-  margin-bottom:calc(var(--hero-pad) * -1);transition:transform .8s cubic-bezier(.19,1,.22,1)}
-.hero__fig figure{margin:0;opacity:0;transform:translateY(3rem);
-  transition:opacity 1s ease .2s,transform 1.3s var(--ease) .2s}
+/* the portrait: a large cut out at the top right of the hero, with no frame or
+   backdrop, sized to the full height of the section and faded into the page below
+   the chin. It is laid out against the hero, not the text grid. */
+.hero__fig{position:absolute;z-index:1;top:5.25rem;bottom:0;overflow:hidden;
+  /* on a short screen the whole head still fits in the first view */
+  max-height:calc(100vh - 6.25rem);max-height:calc(100svh - 6.25rem);
+  right:calc(max(0px, (100% - var(--maxw)) / 2) - 2rem);
+  width:calc(min(47vw, var(--maxw) * .52) + 2rem);transition:transform .8s cubic-bezier(.19,1,.22,1)}
+.hero__fig figure{margin:0;height:100%;display:flex;justify-content:center;
+  opacity:0;transform:translateY(1.5rem);transition:opacity 1.1s ease .2s,transform 1.4s var(--ease) .2s;
+  /* the bottom and both sides fade out, so no edge of the photo shows anywhere */
+  -webkit-mask-image:linear-gradient(to bottom,#000 80%,transparent 99%),linear-gradient(to right,transparent,#000 12%,#000 88%,transparent);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to bottom,#000 80%,transparent 99%),linear-gradient(to right,transparent,#000 12%,#000 88%,transparent);
+  mask-composite:intersect}
 .hero.is-in .hero__fig figure{opacity:1;transform:none}
-.hero__fig img{display:block;width:100%;height:auto;
-  filter:drop-shadow(0 26px 30px rgba(var(--brand-deep-rgb),.24)) drop-shadow(0 4px 8px rgba(var(--brand-deep-rgb),.12))}
+.hero__fig img{display:block;height:100%;width:auto;max-width:none;flex:none}
 @keyframes spin{to{transform:rotate(360deg)}}
 .hero__badge{
-  position:absolute;left:-2.4rem;bottom:1rem;max-width:16rem;background:var(--white);border:var(--rail);
-  padding:.85rem 1.15rem;border-radius:12px;
+  position:absolute;z-index:2;left:1.5rem;bottom:clamp(1.25rem,2.6vw,2.2rem);max-width:16rem;
+  background:var(--white);border:var(--rail);padding:.85rem 1.15rem;border-radius:12px;
   box-shadow:0 18px 40px -28px rgba(var(--brand-deep-rgb),.9);
   opacity:0;transform:translateY(16px);transition:.8s var(--ease);
 }
 .hero.is-in .hero__badge{opacity:1;transform:none;transition-delay:1.05s}
 .hero__badge b{font-family:var(--f-d);font-size:1.05rem;font-weight:600;display:block;line-height:1.2}
 .hero__badge span{font-size:.79rem;color:var(--ink-3);line-height:1.4;display:block;margin-top:.15rem}
-/* below full desktop width the portrait is too small for the tag to sit on the shirt
-   without covering the face, so it moves above the portrait */
-@media (max-width:1240px){
-  .hero__fig{display:flex;flex-direction:column}
-  .hero__badge{position:static;order:-1;align-self:flex-start;margin-bottom:1rem}
-}
+/* on a phone the portrait comes first, full width, and the text follows below it */
 @media (max-width:880px){
   .hero__grid{grid-template-columns:1fr}
-  .hero__fig{max-width:28rem;margin:.5rem auto calc(var(--hero-pad) * -1)}
+  .hero__fig{position:relative;top:auto;bottom:auto;right:auto;width:auto;max-height:none;margin-top:-1rem}
+  /* capped by the screen height too, so a phone held sideways still shows the whole face */
+  .hero__fig figure{height:min(108vw,34rem,calc(100vh - 5.5rem));height:min(108vw,34rem,calc(100svh - 5.5rem))}
+  .hero__badge{position:relative;left:auto;bottom:auto;margin:-3.4rem var(--gut) 1.6rem;width:fit-content;
+    max-width:calc(100% - var(--gut) * 2)}
 }
 
 /* --------------------------------------------------------------- band */
