@@ -88,33 +88,36 @@
       <h2 style="font-size:var(--t-2);margin-bottom:.6rem">Consultation request</h2>
       <p class="muted" style="font-size:.94rem;margin-bottom:1.8rem">All fields marked with an asterisk are needed to confirm your booking.</p>
 
-      <form class="form" data-demo novalidate>
+      <form class="form" action="https://formsubmit.co/gastromombasa@gmail.com" method="POST" data-send>
+        <input type="hidden" name="_subject" value="New consultation request from the website">
+        <input type="hidden" name="_template" value="table">
+        <input class="form__hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="row">
           <div class="field">
             <label for="fn">Full name *</label>
-            <input id="fn" name="fn" type="text" autocomplete="name" required>
+            <input id="fn" name="Name" type="text" autocomplete="name" required>
           </div>
           <div class="field">
             <label for="ph">Telephone *</label>
-            <input id="ph" name="ph" type="tel" autocomplete="tel" placeholder="+254" required>
+            <input id="ph" name="Telephone" type="tel" autocomplete="tel" placeholder="+254" required>
           </div>
         </div>
 
         <div class="row">
           <div class="field">
             <label for="em">Email</label>
-            <input id="em" name="em" type="email" autocomplete="email">
+            <input id="em" name="email" type="email" autocomplete="email">
           </div>
           <div class="field">
             <label for="ag">Age</label>
-            <input id="ag" name="ag" type="number" min="0" max="120">
+            <input id="ag" name="Age" type="number" min="0" max="120">
           </div>
         </div>
 
         <div class="row">
           <div class="field">
             <label for="rs">Reason for the visit *</label>
-            <select id="rs" name="rs" required>
+            <select id="rs" name="Reason for the visit" required>
               <option value="">Choose one</option>
               <option>New consultation</option>
               <option>Follow up appointment</option>
@@ -131,13 +134,14 @@
           </div>
           <div class="field">
             <label for="pf">Preferred day</label>
-            <input id="pf" name="pf" type="date">
+            <input id="pf" name="Preferred day" type="date">
           </div>
         </div>
 
         <button class="btn" type="submit" style="justify-self:start" data-mag>Send request<i class="dot"></i></button>
-        <p class="form__note">The clinic replies within one working day. This form is a design demonstration and does not transmit anything.</p>
-        <div class="form__ok" role="status">Request received. The clinic will telephone you to confirm the time, usually within one working day.</div>
+        <p class="form__note">Your request is emailed to the clinic, which replies within one working day.</p>
+        <div class="form__ok" tabindex="-1">Request sent. The clinic will telephone you to confirm the time, usually within one working day.</div>
+        <div class="form__err" tabindex="-1">Your request did not send. Please try again, or call the clinic on <a href="tel:+254719669425">0719 669 425</a> or <a href="tel:+254733485209">0733 485 209</a>.</div>
       </form>
     </div>
 
@@ -147,7 +151,7 @@
       <ul class="info">
         <li><b>Consulting hours</b><span>Monday to Friday, 9:00am to 5:00pm<br>Saturday, 9:00am to 12:30pm</span></li>
         <li><b>Telephone</b><a href="tel:+254719669425">0719 669 425</a><br><a href="tel:+254733485209">0733 485 209</a></li>
-        <li><b>Email</b><a href="mailto:appointments@gastrocentermombasa.com">appointments@gastrocentermombasa.com</a></li>
+        <li><b>Email</b><a href="mailto:gastromombasa@gmail.com">gastromombasa@gmail.com</a></li>
       </ul>
 
       <div class="bring">
@@ -186,9 +190,9 @@
     <p class="marker">The clinic in practice</p>
     <h2 style="font-size:var(--t-3);max-width:20ch;margin-bottom:clamp(1.5rem,2.6vw,2.2rem)">What the rooms actually look like</h2>
     <div class="strip">
-      <figure class="rise"><img src="assets/img/portrait-office.jpg" alt="Dr. Firoz Alimohamed in the consulting suite" loading="lazy"><figcaption>Suite 5</figcaption></figure>
-      <figure class="rise"><img src="assets/img/procedure-room.jpg" alt="The endoscopy procedure room" loading="lazy"><figcaption>Endoscopy room</figcaption></figure>
-      <figure class="rise"><img src="assets/img/teaching.jpg" alt="Teaching round with junior colleagues" loading="lazy"><figcaption>Teaching round</figcaption></figure>
+      <figure class="rise"><img src="assets/img/fibroscan-clinic.jpg" alt="The FibroScan machine in Suite 5, with a member of the clinic team" loading="lazy"><figcaption>Suite 5</figcaption></figure>
+      <figure class="rise"><img src="assets/img/theatre-room.jpg" alt="Dr. Firoz Alimohamed in the operating theatre" loading="lazy"><figcaption>Operating theatre</figcaption></figure>
+      <figure class="rise"><img src="assets/img/endoscopy-team.jpg" alt="Dr. Firoz Alimohamed, right, with a colleague during an endoscopy list" style="object-position:94% 50%" loading="lazy"><figcaption>Endoscopy list</figcaption></figure>
     </div>
   </div>
 </section>
@@ -259,12 +263,12 @@
           <li>The Mombasa Hospital, Mombasa</li>
           <li><a href="tel:+254719669425">0719 669 425</a></li>
           <li><a href="tel:+254733485209">0733 485 209</a></li>
-          <li><a href="mailto:appointments@gastrocentermombasa.com">appointments@<wbr>gastrocentermombasa.com</a></li>
+          <li><a href="mailto:gastromombasa@gmail.com">gastromombasa@<wbr>gmail.com</a></li>
         </ul>
       </div>
     </div>
     <div class="foot__note">
-      <p>© <span data-year>2026</span> Dr Firoz Alimohamed. Information on this site is general and does not replace a consultation. The email address is a placeholder pending confirmation.</p>
+      <p>© <span data-year>2026</span> Dr Firoz Alimohamed. Information on this site is general and does not replace a consultation.</p>
       <p>Design concept: Site One</p>
     </div>
     <div class="foot__big" aria-hidden="true">Dr. Firoz Alimohamed</div>

@@ -243,13 +243,7 @@ button{font:inherit;color:inherit}
 }
 
 /* --------------------------------------------------------------- hero */
-.hero{position:relative;padding-top:clamp(6rem,10vw,8.2rem);padding-bottom:clamp(2.5rem,5vw,4rem);overflow:hidden}
-.hero__blob{
-  position:absolute;z-index:0;width:52rem;height:52rem;right:-16rem;top:-18rem;border-radius:50%;
-  background:radial-gradient(circle at 40% 40%,rgba(var(--brand-2-rgb),.17),rgba(var(--brand-2-rgb),0) 62%);
-  filter:blur(8px);animation:drift 22s ease-in-out infinite alternate;
-}
-@keyframes drift{to{transform:translate3d(-5rem,4rem,0) scale(1.14)}}
+.hero{--hero-pad:clamp(2.5rem,5vw,4rem);position:relative;padding-top:clamp(6rem,10vw,8.2rem);padding-bottom:var(--hero-pad);overflow:hidden}
 .hero__grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
   gap:clamp(1.5rem,4vw,4.5rem);align-items:start;position:relative;z-index:2}
 .hero h1{margin-bottom:1.5rem;font-size:clamp(2.6rem,1.4rem + 4.6vw,5.6rem)}
@@ -271,20 +265,18 @@ button{font:inherit;color:inherit}
 .hero__meta b{display:block;font-family:var(--f-d);font-size:clamp(1.5rem,3vw,2rem);font-weight:500;
   color:var(--brand);letter-spacing:-.03em;line-height:1}
 
-.hero__fig{position:relative;width:100%;max-width:min(31rem,66vh);margin-left:auto;
-  transition:transform .8s cubic-bezier(.19,1,.22,1)}
-.hero__fig figure{
-  margin:0;position:relative;border-radius:14rem 14rem 1rem 1rem;overflow:hidden;
-  background:var(--shell);aspect-ratio:4/5;clip-path:inset(0 0 100% 0);
-  transition:clip-path 1.25s var(--ease-2) .2s;
-}
-.hero.is-in .hero__fig figure{clip-path:inset(0 0 0 0)}
-.hero__fig img{width:100%;height:112%;object-fit:cover;object-position:50% 20%;
-  transform:scale(1.14);transition:transform 1.6s var(--ease) .2s;will-change:transform}
-.hero.is-in .hero__fig img{transform:scale(1)}
+/* the portrait is a cut out with no frame or backdrop; it stands on the band below,
+   and its shadow and the pointer drift give it depth */
+.hero__fig{position:relative;width:100%;max-width:min(36rem,74vh);margin-left:auto;align-self:end;
+  margin-bottom:calc(var(--hero-pad) * -1);transition:transform .8s cubic-bezier(.19,1,.22,1)}
+.hero__fig figure{margin:0;opacity:0;transform:translateY(3rem);
+  transition:opacity 1s ease .2s,transform 1.3s var(--ease) .2s}
+.hero.is-in .hero__fig figure{opacity:1;transform:none}
+.hero__fig img{display:block;width:100%;height:auto;
+  filter:drop-shadow(0 26px 30px rgba(var(--brand-deep-rgb),.24)) drop-shadow(0 4px 8px rgba(var(--brand-deep-rgb),.12))}
 @keyframes spin{to{transform:rotate(360deg)}}
 .hero__badge{
-  position:absolute;left:1rem;right:1rem;bottom:1rem;background:var(--white);border:var(--rail);
+  position:absolute;left:-2.4rem;bottom:1rem;max-width:16rem;background:var(--white);border:var(--rail);
   padding:.85rem 1.15rem;border-radius:12px;
   box-shadow:0 18px 40px -28px rgba(var(--brand-deep-rgb),.9);
   opacity:0;transform:translateY(16px);transition:.8s var(--ease);
@@ -292,10 +284,15 @@ button{font:inherit;color:inherit}
 .hero.is-in .hero__badge{opacity:1;transform:none;transition-delay:1.05s}
 .hero__badge b{font-family:var(--f-d);font-size:1.05rem;font-weight:600;display:block;line-height:1.2}
 .hero__badge span{font-size:.79rem;color:var(--ink-3);line-height:1.4;display:block;margin-top:.15rem}
+/* below full desktop width the portrait is too small for the tag to sit on the shirt
+   without covering the face, so it moves above the portrait */
+@media (max-width:1240px){
+  .hero__fig{display:flex;flex-direction:column}
+  .hero__badge{position:static;order:-1;align-self:flex-start;margin-bottom:1rem}
+}
 @media (max-width:880px){
   .hero__grid{grid-template-columns:1fr}
-  .hero__fig{order:-1;max-width:22rem;margin:0 auto 1rem 0}
-  .hero__fig figure{border-radius:11rem 11rem 1rem 1rem}
+  .hero__fig{max-width:28rem;margin:.5rem auto calc(var(--hero-pad) * -1)}
 }
 
 /* --------------------------------------------------------------- band */
@@ -430,6 +427,14 @@ button{font:inherit;color:inherit}
 .form__ok{padding:1.05rem 1.25rem;background:var(--brand-tint);border-left:3px solid var(--brand);
   font-size:.95rem;border-radius:0 10px 10px 0;display:none}
 .form__ok[data-show="true"]{display:block;animation:pop .5s var(--ease)}
+.form__err{padding:1.05rem 1.25rem;background:var(--warm-tint);border-left:3px solid var(--warm);
+  font-size:.95rem;border-radius:0 10px 10px 0;display:none}
+.form__err[data-show="true"]{display:block;animation:pop .5s var(--ease)}
+.form__err a{color:inherit;font-weight:600}
+.form__ok:focus,.form__err:focus{outline:none}
+.form[aria-busy="true"] [type="submit"]{opacity:.55;cursor:progress}
+/* a trap for form robots: hidden from people and screen readers */
+.form__hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
 @keyframes pop{from{opacity:0;transform:translateY(8px)}}
 @media (max-width:620px){.form .row{grid-template-columns:1fr}}
 
@@ -683,7 +688,7 @@ a.brochure:hover{border-color:var(--brand)}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;
     transition-duration:.001ms!important;scroll-behavior:auto!important}
-  .rise,.hero h1 .ln > i,.phead h1 .ln > i,.hero__lede,.hero__acts,.hero__meta,.hero__badge,
+  .rise,.hero h1 .ln > i,.phead h1 .ln > i,.hero__lede,.hero__acts,.hero__meta,.hero__badge,.hero__fig figure,
   .sym-list li,.say .w{opacity:1!important;transform:none!important;clip-path:none!important}
   .grain{display:none}
 }

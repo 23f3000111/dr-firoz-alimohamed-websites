@@ -282,8 +282,8 @@
     heroSec.addEventListener('mousemove', function (e) {
       var r = heroSec.getBoundingClientRect();
       var x = (e.clientX - r.left) / r.width - 0.5;
-      var y = (e.clientY - r.top) / r.height - 0.5;
-      heroFig.style.transform = 'translate3d(' + (x * -16) + 'px,' + (y * -12) + 'px,0)';
+      // sideways only: the portrait stands on the band and must not lift off it
+      heroFig.style.transform = 'translate3d(' + (x * -18) + 'px,0,0)';
     }, { passive: true });
     heroSec.addEventListener('mouseleave', function () { heroFig.style.transform = ''; });
   }
@@ -309,14 +309,40 @@
     });
   });
 
-  /* --------------------------------------------------------------- form */
-  document.querySelectorAll('form[data-demo]').forEach(function (f) {
+  /* -------------------------------------------------------------- forms */
+  // Each form posts to FormSubmit, which emails it to the clinic. With script
+  // the page stays put and shows the outcome; without it the form posts as usual.
+  document.querySelectorAll('form[data-send]').forEach(function (f) {
+    var ok = f.querySelector('.form__ok');
+    var err = f.querySelector('.form__err');
+    var btn = f.querySelector('[type="submit"]');
+    function show(box) {
+      box.setAttribute('data-show', 'true');
+      box.focus({ preventScroll: true });
+      box.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
+    }
     f.addEventListener('submit', function (e) {
       e.preventDefault();
-      var ok = f.querySelector('.form__ok');
-      if (ok) { ok.setAttribute('data-show', 'true'); ok.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' }); }
-      f.querySelectorAll('input,textarea,select').forEach(function (i) {
-        if (i.type !== 'submit') i.value = '';
+      if (f.querySelector('[name="_honey"]').value) return;
+      var data = {};
+      new FormData(f).forEach(function (v, k) { if (String(v).trim()) data[k] = v; });
+      ok.removeAttribute('data-show');
+      err.removeAttribute('data-show');
+      btn.disabled = true;
+      f.setAttribute('aria-busy', 'true');
+      fetch(f.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(data)
+      }).then(function (r) { return r.json(); }).then(function (res) {
+        if (String(res.success) !== 'true') throw new Error(res.message || 'not sent');
+        f.reset();
+        show(ok);
+      }).catch(function () {
+        show(err);
+      }).then(function () {
+        btn.disabled = false;
+        f.removeAttribute('aria-busy');
       });
     });
   });

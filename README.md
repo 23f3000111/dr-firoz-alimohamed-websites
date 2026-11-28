@@ -6,13 +6,16 @@ Website design for Dr. Firoz Alimohamed, consultant gastroenterologist at The
 Mombasa Hospital. Everything is a static site: open `index.html` in a browser,
 or serve the folder (`python -m http.server`).
 
-The client's amendments of 11 September 2026 are applied to Site One, which now
-comes in two colours on the same layout. Site Two is the earlier concept,
+The client's amendments of 11 September 2026 are applied to Site One, which
+came in two colours on the same layout. **The client chose the blue version**,
+and only `site-one-blue/` has had the later work: the clinic's own photographs, a
+cut out portrait in the hero, the clinic's email and forms that send. The green
+version is kept as it was, for comparison. Site Two is the earlier concept,
 unchanged.
 
 ```
 site-one/          "The Continuous Line", green: forest, jade and ochre
-site-one-blue/     the same site in blue: navy, ocean blue and amber
+site-one-blue/     the client's chosen version, in blue: navy, ocean blue and amber
   index.html  about.html  services.html  conditions.html
   consultation.html  contact.html
   service-*.html     one page per service (5)
@@ -26,21 +29,12 @@ shared/            preview thumbnails used by the landing page
 _previews/         full page screenshots, desktop and mobile
 ```
 
-## How the two colours work
+## The two colours
 
-`site-one/` and `site-one-blue/` are byte for byte identical except for
-`css/theme.css`, which holds every colour on the site. To change the design,
-edit `site-one/`, then copy it across while keeping the blue theme:
-
-```
-cp site-one-blue/css/theme.css /tmp/theme-blue.css
-cp -r site-one/. site-one-blue/
-cp /tmp/theme-blue.css site-one-blue/css/theme.css
-diff -rq site-one site-one-blue   # should list only css/theme.css
-```
-
-To try a different colour, change only `theme.css`. When the client chooses one
-colour, keep that folder and delete the other.
+Every colour on the site is in `css/theme.css`. Until the client chose, the two
+folders differed only in that file. Since the client chose blue, edit
+`site-one-blue/` directly; `site-one/` is no longer kept in step, and can be
+deleted once nobody needs the comparison.
 
 ---
 
@@ -65,8 +59,13 @@ part they concern lit up.
 
 **Type.** Newsreader (editorial serif) for display, Instrument Sans for text.
 
-**Motion.** Preloader with the logo; line by line masked headline reveal with a
-clip path wipe on the portrait; the scroll drawn tract line and its off shoot;
+**Hero (blue).** Dr. Firoz's portrait is a cut out with no frame or backdrop,
+made from his headshot with a background removal model. It stands on the dark
+band below the hero, with a soft shadow and a slight sideways drift that follows
+the pointer. The name tag sits on the shirt at full desktop width, and above the
+portrait below 1240px, where it would otherwise cover the face.
+
+**Motion.** Preloader with the logo; line by line masked headline reveal; the scroll drawn tract line and its off shoot;
 word by word reveal on the passage sentence; counters; magnetic buttons; an
 animated film grain over the whole page.
 
@@ -126,12 +125,20 @@ document, replace the old placeholder everywhere. The same document gives the
 location as the Consultants Clinic, Suite 5, which the footer and contact page
 now use.
 
+**Email.** gastromombasa@gmail.com, on every page of the blue site.
+
+**Photographs (blue).** The clinic's own photographs, supplied on 25 November
+2026, are in `assets/img/` with descriptive names (`firoz-portrait.jpg`,
+`endoscopy-team.jpg`, `fibroscan-exam.jpg` and so on); the hero uses
+`firoz-cutout.webp`. The originals are kept in `Client photos/`, which git
+ignores. Where no real photograph fits yet, a generated image remains: the
+first visit section of the consultation page, the oesophageal pH and point of
+care ultrasound pages, the irritable bowel and inflammatory bowel disease pages,
+and some rows and cards on Conditions & care. Real photographs of a
+consultation with a patient would replace most of them.
+
 **Placeholders to replace:**
 
-- Email (`appointments@gastrocentermombasa.com`), flagged in each footer.
-- The hero photograph, `assets/img/portrait-office.jpg`. The client asked for the
-  picture to change without supplying a new one, so this is the best of the
-  existing set.
 - The street address on the contact page, "off Mama Ngina Drive", comes from public
   directories and matches the map pin. Confirm it with the clinic.
 
@@ -159,11 +166,17 @@ are a liability. Add real ones with consent when they exist.
 
 ## Notes for build-out
 
-- The consultation forms are demonstrations: they show a success message but post
-  nothing. Wire them to an endpoint or a form service.
+- **Forms (blue).** The consultation form and the contact page form send to
+  gastromombasa@gmail.com through FormSubmit (formsubmit.co), a free form relay,
+  so nothing runs on a server of ours. The first message sent from the live site
+  makes FormSubmit email that inbox an "Activate Form" link; nothing is delivered
+  until someone clicks it, and until then the page shows its "did not send"
+  message. Patient names and telephone numbers pass through FormSubmit on the way.
+  A hidden honeypot field turns away simple spam robots. The green version's form
+  is still a demonstration that sends nothing.
 - The contact page embeds a Google map, which loads from Google when the map
   scrolls into view. A plain link to Google Maps sits beside it.
 - The sites respect `prefers-reduced-motion` and keep visible keyboard focus.
-- Photography is cropped from the supplied image sheets into `assets/img/`.
-  `site-two/assets/img/portrait-corridor.jpg` still shows a coat badge reading
+- Generated photography is cropped from the supplied image sheets into
+  `assets/img/`. `site-two/assets/img/portrait-corridor.jpg` still shows a coat badge reading
   "DR. M. KHAN", which has been cropped out of Site One only.
