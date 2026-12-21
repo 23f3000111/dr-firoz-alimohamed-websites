@@ -136,15 +136,25 @@ now use.
 2026, are in `assets/img/` with descriptive names (`firoz-portrait.jpg`,
 `endoscopy-team.jpg`, `theatre-greens.jpg` and so on); the hero uses
 `firoz-cutout.webp`. The originals are kept in `Client photos/`, which git
-ignores. The two photographs showing a member of the clinic team at the
+ignores. The two original photographs of a member of the clinic team at the
 FibroScan machine were removed at the client's request (28 November 2026) and
-are not used anywhere. Where no real photograph fits yet, a generated image
-remains, in five places only: the oesophageal pH, FibroScan and point of care
-ultrasound service pages (and their cards on the services page), and the
-Therapeutic endoscopy and Liver assessment cards under Procedures on the
-conditions page. Real photographs of a consultation with a patient would replace
-them. Tall photographs in wide frames are anchored to the top with
-`object-position`, so heads are never cut off.
+are not used.
+
+A second set, supplied on 21 December 2026, is kept in `Images/`, which git
+also ignores: one picture per service and two team photographs. The service
+pictures (`service-*.jpg`) head the five service pages and their cards on the
+services page; the endoscopy and liver ultrasound pictures also illustrate the
+Therapeutic endoscopy and Liver assessment cards on the conditions page. The
+FibroScan picture is a retouched version of one of the photographs removed in
+November, supplied again for that page. The full team photograph
+(`team-full.jpg`) opens the gallery on the About page in place of the
+Gastroenterology Society of Kenya photograph, and the core team photograph
+(`team-core.jpg`) illustrates "A plan you leave with" on the consultation page.
+
+Every picture on the blue site is now one the client supplied. The generated
+images made for the early drafts are no longer used; their files are still in
+`assets/img/` and can be deleted. Tall photographs in wide frames are anchored
+to the top with `object-position`, so heads are never cut off.
 
 **Second amendments (blue, 14 December 2026).** The hero portrait is a little
 smaller, with cleaner edges. The "One continuous passage" photograph on the
@@ -152,10 +162,11 @@ homepage shows Dr. Firoz alone. The homepage symptoms section and the Common
 conditions list have no pictures, and their text runs the full width; the
 condition names are larger and bolder. The condition pages have no photograph:
 the text takes the width, with the brochure slot in a slim column beside it
-(below it on phones). On the consultation page, "A plan you leave with" now uses
-his portrait. **Still to do:** the three photographs under "What the rooms
-actually look like" on the consultation page are to be replaced with photographs
-of the office, which the client is sending.
+(below it on phones). On the consultation page, "A plan you leave with" has a
+new picture: the core team photograph (21 December 2026). **Still to do:** the
+three photographs under "What the rooms actually look like" on the consultation
+page are to be replaced with photographs of the office, which the client is
+sending.
 
 **Placeholders to replace:**
 
