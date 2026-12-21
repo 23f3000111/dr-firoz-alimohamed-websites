@@ -473,6 +473,9 @@ button{font:inherit;color:inherit}
 .g-a{grid-column:span 7;aspect-ratio:16/11}
 .g-b{grid-column:span 5;aspect-ratio:4/3}
 .g-c,.g-d,.g-e{grid-column:span 4;aspect-ratio:1/1}
+/* the full team: a row of its own, the whole photograph uncropped */
+.g-full{grid-column:1/-1;aspect-ratio:3/2}
+.gal .g-full:hover img{transform:none}
 @media (max-width:780px){
   .gal{grid-template-columns:repeat(2,1fr)}
   .g-a,.g-b,.g-c,.g-d,.g-e{grid-column:span 1;aspect-ratio:1/1}

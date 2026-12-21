@@ -147,9 +147,11 @@ services page; the endoscopy and liver ultrasound pictures also illustrate the
 Therapeutic endoscopy and Liver assessment cards on the conditions page. The
 FibroScan picture is a retouched version of one of the photographs removed in
 November, supplied again for that page. The full team photograph
-(`team-full.jpg`) opens the gallery on the About page in place of the
-Gastroenterology Society of Kenya photograph, and the core team photograph
-(`team-core.jpg`) illustrates "A plan you leave with" on the consultation page.
+(`team-full.jpg`) opens the gallery on the About page in a row of its own, the
+full width of the page and uncropped; the Gastroenterology Society of Kenya
+photograph stays in the gallery as one of the smaller pictures. The core team
+photograph (`team-core.jpg`) sits beside "One continuous passage" on the
+homepage and illustrates "A plan you leave with" on the consultation page.
 
 Every picture on the blue site is now one the client supplied. The generated
 images made for the early drafts are no longer used; their files are still in
@@ -158,7 +160,8 @@ to the top with `object-position`, so heads are never cut off.
 
 **Second amendments (blue, 14 December 2026).** The hero portrait is a little
 smaller, with cleaner edges. The "One continuous passage" photograph on the
-homepage shows Dr. Firoz alone. The homepage symptoms section and the Common
+homepage was changed to one of Dr. Firoz alone (on 21 December it became the
+core team photograph instead). The homepage symptoms section and the Common
 conditions list have no pictures, and their text runs the full width; the
 condition names are larger and bolder. The condition pages have no photograph:
 the text takes the width, with the brochure slot in a slim column beside it
