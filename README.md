@@ -9,8 +9,9 @@ or serve the folder (`python -m http.server`).
 The client's amendments of 11 September 2026 are applied to Site One, which
 came in two colours on the same layout. **The client chose the blue version**,
 and only `site-one-blue/` has had the later work: the clinic's own photographs, a
-cut out portrait in the hero, the clinic's email and forms that send. The green
-version is kept as it was, for comparison. Site Two is the earlier concept,
+cut out portrait in the hero, the clinic's email, forms that send, and the second
+round of amendments (14 December 2026). The green version is kept as it was, for
+comparison. Site Two is the earlier concept,
 unchanged.
 
 ```
@@ -60,12 +61,14 @@ part they concern lit up.
 **Type.** Newsreader (editorial serif) for display, Instrument Sans for text.
 
 **Hero (blue).** Dr. Firoz's portrait is a cut out with no frame or backdrop,
-made from his headshot with a background removal model. It is large and sits at
-the top right of the hero, directly under the header, filling the hero's height
-up to the height of the screen so the whole face is visible on a short laptop
-screen. Its sides and lower edge fade into the page, so no edge of the photo
-shows, and it drifts slightly sideways with the pointer. The name tag sits on
-the shirt. On phones the portrait comes first, above the heading.
+made from his headshot with a background removal model. Its edges are tightened
+and cleaned of the old background's colour, so no pale halo shows around the
+hair and ears. It sits at the top right of the hero, directly under the header,
+and is always shown whole, never cropped: it scales to fit the hero and is never
+taller than the screen, so the whole face is visible on a short laptop screen.
+Only its lower edge fades into the page, and it drifts slightly sideways with
+the pointer. The name tag hangs just below the chest, clear of the face at every
+size. On phones the portrait comes first, above the heading.
 
 **Motion.** Preloader with the logo; line by line masked headline reveal; the scroll drawn tract line and its off shoot;
 word by word reveal on the passage sentence; counters; magnetic buttons; an
@@ -136,10 +139,23 @@ now use.
 ignores. The two photographs showing a member of the clinic team at the
 FibroScan machine were removed at the client's request (28 November 2026) and
 are not used anywhere. Where no real photograph fits yet, a generated image
-remains, mostly consultation scenes on the service, condition and consultation
-pages. Real photographs of a consultation with a patient would replace most of
+remains, in five places only: the oesophageal pH, FibroScan and point of care
+ultrasound service pages (and their cards on the services page), and the
+Therapeutic endoscopy and Liver assessment cards under Procedures on the
+conditions page. Real photographs of a consultation with a patient would replace
 them. Tall photographs in wide frames are anchored to the top with
 `object-position`, so heads are never cut off.
+
+**Second amendments (blue, 14 December 2026).** The hero portrait is a little
+smaller, with cleaner edges. The "One continuous passage" photograph on the
+homepage shows Dr. Firoz alone. The homepage symptoms section and the Common
+conditions list have no pictures, and their text runs the full width; the
+condition names are larger and bolder. The condition pages have no photograph:
+the text takes the width, with the brochure slot in a slim column beside it
+(below it on phones). On the consultation page, "A plan you leave with" now uses
+his portrait. **Still to do:** the three photographs under "What the rooms
+actually look like" on the consultation page are to be replaced with photographs
+of the office, which the client is sending.
 
 **Placeholders to replace:**
 
