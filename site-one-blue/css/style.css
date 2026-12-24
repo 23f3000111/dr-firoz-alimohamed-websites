@@ -470,8 +470,8 @@ button{font:inherit;color:inherit}
   font-size:.76rem;padding:.32em .8em;border-radius:999px;opacity:0;transform:translateY(6px);
   transition:.4s var(--ease);backdrop-filter:blur(6px)}
 .gal figure:hover figcaption{opacity:1;transform:none}
-.g-a{grid-column:span 7;aspect-ratio:16/11}
-.g-b{grid-column:span 5;aspect-ratio:4/3}
+/* the second row: two pictures of the same size, side by side */
+.g-a,.g-b{grid-column:span 6;aspect-ratio:4/3}
 .g-c,.g-d,.g-e{grid-column:span 4;aspect-ratio:1/1}
 /* the full team: a row of its own, the whole photograph uncropped */
 .g-full{grid-column:1/-1;aspect-ratio:3/2}

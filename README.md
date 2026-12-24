@@ -144,12 +144,15 @@ A second set, supplied on 21 December 2026, is kept in `Images/`, which git
 also ignores: one picture per service and two team photographs. The service
 pictures (`service-*.jpg`) head the five service pages and their cards on the
 services page; the endoscopy and liver ultrasound pictures also illustrate the
-Therapeutic endoscopy and Liver assessment cards on the conditions page. The
+Therapeutic endoscopy and Liver assessment cards on the conditions page. Two
+more, supplied on 24 December 2026, illustrate the Gastroscopy and Colonoscopy
+cards there (`proc-gastroscopy.jpg`, `proc-colonoscopy.jpg`). The
 FibroScan picture is a retouched version of one of the photographs removed in
 November, supplied again for that page. The full team photograph
 (`team-full.jpg`) opens the gallery on the About page in a row of its own, the
-full width of the page and uncropped; the Gastroenterology Society of Kenya
-photograph stays in the gallery as one of the smaller pictures. The core team
+full width of the page and uncropped. Below it, the operating theatre and
+Gastroenterology Society of Kenya photographs sit side by side at the same
+size, above three square pictures. The core team
 photograph (`team-core.jpg`) sits beside "One continuous passage" on the
 homepage and illustrates "A plan you leave with" on the consultation page.
 
