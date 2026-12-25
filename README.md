@@ -121,6 +121,11 @@ call to action; they sit back under the parts they belong to. Each page's
 closing band uses the document's own call to action. Consultation is no longer
 a service page: it is the booking page, under Consultation in the menu.
 
+On the blue site each service page opens on a short summary, and a **Read more**
+button below it shows the rest (the client's request, 25 December 2026). The
+whole text is in the HTML, inside `<div class="more">`, and `js/main.js` closes
+it when the page loads. To change what shows first, move that opening tag.
+
 **Needs Dr. Firoz's approval before going live:** the five condition pages. They
 are standard, non controversial patient information, written for this site
 rather than supplied.
@@ -153,8 +158,9 @@ November, supplied again for that page. The full team photograph
 full width of the page and uncropped. Below it, the operating theatre and
 Gastroenterology Society of Kenya photographs sit side by side at the same
 size, above three square pictures. The core team
-photograph (`team-core.jpg`) sits beside "One continuous passage" on the
-homepage and illustrates "A plan you leave with" on the consultation page.
+photograph (`team-core.jpg`) has not been used since 25 December 2026, when the
+client asked for it to come off the homepage and the consultation page; the file
+is still in `assets/img/`.
 
 Every picture on the blue site is now one the client supplied. The generated
 images made for the early drafts are no longer used; their files are still in
@@ -162,17 +168,16 @@ images made for the early drafts are no longer used; their files are still in
 to the top with `object-position`, so heads are never cut off.
 
 **Second amendments (blue, 14 December 2026).** The hero portrait is a little
-smaller, with cleaner edges. The "One continuous passage" photograph on the
-homepage was changed to one of Dr. Firoz alone (on 21 December it became the
-core team photograph instead). The homepage symptoms section and the Common
+smaller, with cleaner edges. The homepage symptoms section and the Common
 conditions list have no pictures, and their text runs the full width; the
 condition names are larger and bolder. The condition pages have no photograph:
 the text takes the width, with the brochure slot in a slim column beside it
-(below it on phones). On the consultation page, "A plan you leave with" has a
-new picture: the core team photograph (21 December 2026). **Still to do:** the
-three photographs under "What the rooms actually look like" on the consultation
-page are to be replaced with photographs of the office, which the client is
-sending.
+(below it on phones). "One continuous passage" on the homepage and "A plan you
+leave with" on the consultation page were given new pictures in this round; on
+25 December 2026 the client asked for both to come off, so their text now runs
+the full width too. **Still to do:** the three photographs under "What the rooms
+actually look like" on the consultation page are to be replaced with photographs
+of the office, which the client is sending.
 
 **Placeholders to replace:**
 

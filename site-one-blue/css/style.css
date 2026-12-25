@@ -550,11 +550,6 @@ button{font:inherit;color:inherit}
   transform-origin:left;transition:width .12s linear}
 
 /* ----------------------------------------------------------- journey */
-.journey{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);
-  gap:clamp(1.6rem,4vw,3.5rem);align-items:center}
-@media (max-width:840px){.journey{grid-template-columns:1fr}.journey__fig{margin:0}}
-.journey__fig{border-radius:16px;overflow:hidden;aspect-ratio:16/11;background:var(--shell);position:relative}
-.journey__fig img{width:100%;height:100%;object-fit:cover}
 .tract-wrap{margin-top:clamp(1.8rem,3.5vw,3rem)}
 .tract-cap{font-size:.86rem;max-width:52ch;margin:1rem auto 0;text-align:center;color:var(--ink-3)}
 
@@ -685,6 +680,10 @@ a.brochure:hover{border-color:var(--brand)}
 .frame iframe{display:block;width:100%;height:100%;border:0}
 .loc__acts{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
 
+/* a passage with no picture beside it: the text runs the full width of the page */
+.across p{max-width:none}
+.across p:last-child{margin-bottom:0}
+
 /* symptoms on the home page: no picture, the text runs the full width */
 .sym-grid--wide{grid-template-columns:minmax(0,1fr)}
 .sym-grid--wide .sym-list{margin-top:clamp(1.3rem,2.4vw,2rem)}
@@ -695,6 +694,17 @@ a.brochure:hover{border-color:var(--brand)}
 .cond-list--text .cond h3{font-size:clamp(1.7rem,1.2rem + 1.7vw,2.7rem);font-weight:600;letter-spacing:-.025em;line-height:1.06}
 .cond-list--text .cond p{max-width:80ch}
 @media (max-width:980px){.cond-list--text .cond{grid-template-columns:minmax(0,1fr);gap:.7rem}}
+
+/* a service page opens on its summary; the rest waits behind the Read more button (main.js) */
+.more:not([hidden]){margin-top:clamp(1.8rem,3vw,2.5rem);animation:moreIn .7s ease}
+.more--mid:not([hidden]){margin-top:1em} /* the text carries on in the middle of a section */
+.more:focus{outline:none}
+.more > * + *{margin-top:clamp(1.8rem,3vw,2.5rem)}
+.more__act{margin-top:clamp(1.3rem,2.2vw,1.8rem)}
+.more__act svg{width:.8rem;height:.8rem;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;
+  stroke-linecap:round;stroke-linejoin:round;transition:transform .35s var(--ease)}
+.more__act [aria-expanded="true"] svg{transform:rotate(180deg)}
+@keyframes moreIn{from{opacity:0}}
 
 /* a condition's own page: the text takes the width, the brochure sits in a slim column */
 .bio--cond{grid-template-columns:minmax(0,1fr) minmax(14rem,17rem)}

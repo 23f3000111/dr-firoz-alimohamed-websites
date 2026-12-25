@@ -127,7 +127,7 @@
   });
 
   // every framed photograph drifts against the scroll
-  document.querySelectorAll('.frame img,.journey__fig img').forEach(function (im) {
+  document.querySelectorAll('.frame img').forEach(function (im) {
     if (!im.hasAttribute('data-px')) im.setAttribute('data-px', '3');
   });
 
@@ -171,7 +171,9 @@
   function paintSays() {
     says.forEach(function (el) {
       var r = el.getBoundingClientRect();
-      var start = innerHeight * 0.86, end = innerHeight * 0.28;
+      // a short paragraph is done as soon as all of it stands mid screen, a tall one near the top
+      var start = innerHeight * 0.86;
+      var end = Math.max(innerHeight * 0.28, innerHeight * 0.62 - r.height);
       var p = clamp((start - r.top) / (start - end), 0, 1);
       var ws = el.querySelectorAll('.w');
       var n = Math.round(p * ws.length);
@@ -307,6 +309,38 @@
         }
       });
     });
+  });
+
+  /* ---------------------------------------------------------- read more */
+  // The page ships with the full text in place; this closes it and shows the button.
+  // Where supported, "until-found" lets the browser's own find in page open the text too.
+  document.querySelectorAll('.more').forEach(function (box) {
+    var act = box.nextElementSibling;
+    var btn = act.querySelector('button');
+    function set(open) {
+      if (open) box.removeAttribute('hidden');
+      else box.setAttribute('hidden', 'until-found');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.firstElementChild.textContent = open ? 'Show less' : 'Read more';
+    }
+    btn.addEventListener('click', function () {
+      if (box.hasAttribute('hidden')) {
+        set(true);
+        box.firstElementChild.classList.add('is-in');
+        // reading goes on from here, and the space bar scrolls instead of pressing the button again
+        box.focus({ preventScroll: true });
+      } else {
+        var was = btn.getBoundingClientRect().top;
+        set(false);
+        // the page has just become much shorter: keep the button where it was on the screen
+        scrollBy(0, btn.getBoundingClientRect().top - was);
+      }
+      frame();
+    });
+    box.addEventListener('beforematch', function () { set(true); });
+    box.tabIndex = -1;
+    act.hidden = false;
+    set(false);
   });
 
   /* -------------------------------------------------------------- forms */
