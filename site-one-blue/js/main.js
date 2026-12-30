@@ -372,9 +372,11 @@
       btn.disabled = true;
       btn.firstChild.nodeValue = 'Sending';
       f.setAttribute('aria-busy', 'true');
-      // when the mail service does not answer, say so rather than leave the visitor waiting
+      // FormSubmit can take over 20 seconds and still deliver, so wait well past that
+      // before telling the visitor it failed
       var stop = new AbortController();
-      var limit = setTimeout(function () { stop.abort(); }, 15000);
+      var limit = setTimeout(function () { stop.abort(); }, 45000);
+      var slow = setTimeout(function () { btn.firstChild.nodeValue = 'Still sending'; }, 10000);
       fetch(f.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
         method: 'POST',
         signal: stop.signal,
@@ -384,7 +386,9 @@
         if (String(res.success) !== 'true') throw new Error(res.message || 'not sent');
         f.reset();
         show(ok);
-      }).catch(function () {
+      }).catch(function (why) {
+        // the real reason, such as "This form needs Activation", for whoever looks after the site
+        console.warn('Form not sent: ' + why.message);
         // the email link carries what was typed, so nothing has to be written twice
         var lines = Object.keys(data).filter(function (k) { return k.charAt(0) !== '_'; })
           .map(function (k) { return k.charAt(0).toUpperCase() + k.slice(1) + ': ' + data[k]; });
@@ -393,6 +397,7 @@
         show(err);
       }).then(function () {
         clearTimeout(limit);
+        clearTimeout(slow);
         btn.disabled = false;
         btn.firstChild.nodeValue = label;
         f.removeAttribute('aria-busy');

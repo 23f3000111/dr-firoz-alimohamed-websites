@@ -242,8 +242,10 @@ are a liability. Add real ones with consent when they exist.
   message. Patient names and telephone numbers pass through FormSubmit on the way.
   A hidden honeypot field turns away simple spam robots. The green version's form
   is still a demonstration that sends nothing.
-  FormSubmit was unreachable several times on 30 December 2026. When it does not answer
-  within 15 seconds the page says so and offers an email with the details already typed.
+  FormSubmit says it keeps messages sent before activation for 30 days and delivers them
+  once the link is clicked. On 30 December 2026 it was unreachable several times, and once
+  took 23 seconds to answer. The page waits 45 seconds, then says the message did not send
+  and offers an email with the details already typed. The reason is in the browser console.
 - **Without the script (blue).** `js/boot.js` marks the page as scripted before the first
   paint. If `main.js` fails or takes over four seconds, everything shows without animation.
 - The contact page embeds a Google map, which loads from Google when the map
