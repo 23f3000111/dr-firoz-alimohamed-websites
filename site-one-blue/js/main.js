@@ -4,6 +4,7 @@
    ========================================================================== */
 (function () {
   'use strict';
+  window.siteReady = true; // tells js/boot.js that the page may animate
 
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -350,6 +351,12 @@
     var ok = f.querySelector('.form__ok');
     var err = f.querySelector('.form__err');
     var btn = f.querySelector('[type="submit"]');
+    var label = btn.firstChild.nodeValue;
+    // a preferred day can only be today or later
+    f.querySelectorAll('[type="date"]').forEach(function (d) {
+      var t = new Date();
+      d.min = new Date(t - t.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    });
     function show(box) {
       box.setAttribute('data-show', 'true');
       box.focus({ preventScroll: true });
@@ -363,9 +370,14 @@
       ok.removeAttribute('data-show');
       err.removeAttribute('data-show');
       btn.disabled = true;
+      btn.firstChild.nodeValue = 'Sending';
       f.setAttribute('aria-busy', 'true');
+      // when the mail service does not answer, say so rather than leave the visitor waiting
+      var stop = new AbortController();
+      var limit = setTimeout(function () { stop.abort(); }, 15000);
       fetch(f.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
         method: 'POST',
+        signal: stop.signal,
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify(data)
       }).then(function (r) { return r.json(); }).then(function (res) {
@@ -373,9 +385,16 @@
         f.reset();
         show(ok);
       }).catch(function () {
+        // the email link carries what was typed, so nothing has to be written twice
+        var lines = Object.keys(data).filter(function (k) { return k.charAt(0) !== '_'; })
+          .map(function (k) { return k.charAt(0).toUpperCase() + k.slice(1) + ': ' + data[k]; });
+        err.querySelector('[data-mail]').href = 'mailto:gastromombasa@gmail.com?subject=' +
+          encodeURIComponent(data._subject) + '&body=' + encodeURIComponent(lines.join('\r\n'));
         show(err);
       }).then(function () {
+        clearTimeout(limit);
         btn.disabled = false;
+        btn.firstChild.nodeValue = label;
         f.removeAttribute('aria-busy');
       });
     });

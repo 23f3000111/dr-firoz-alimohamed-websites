@@ -5,6 +5,14 @@
    the entire site and is inked in by scroll. Colours live in theme.css.
    ========================================================================== */
 
+/* The site's own copies (SIL Open Font License), trimmed to the characters and weights used here. */
+@font-face{font-family:"Newsreader";font-style:normal;font-weight:400 600;font-display:swap;
+  src:url("../assets/fonts/newsreader.woff2") format("woff2")}
+@font-face{font-family:"Newsreader";font-style:italic;font-weight:400;font-display:swap;
+  src:url("../assets/fonts/newsreader-italic.woff2") format("woff2")}
+@font-face{font-family:"Instrument Sans";font-style:normal;font-weight:400 700;font-display:swap;
+  src:url("../assets/fonts/instrument-sans.woff2") format("woff2")}
+
 :root{
   --rail:1px solid rgba(var(--ink-rgb),.13);
   --rail-2:1px solid rgba(var(--ink-rgb),.26);
@@ -93,6 +101,12 @@ button{font:inherit;color:inherit}
 .btn--light::before{background:var(--warm)}
 .btn--light:hover{--fg:#fff}
 :focus-visible{outline:2px solid var(--warm);outline-offset:3px;border-radius:6px}
+
+/* keyboard users can jump over the menu */
+.skip{position:fixed;left:1rem;top:1rem;z-index:10000;background:var(--brand-deep);color:#fff;padding:.8rem 1.3rem;
+  border-radius:999px;font-weight:600;text-decoration:none;transform:translateY(-250%)}
+.skip:focus{transform:none}
+main:focus{outline:none}
 
 /* --------------------------------------------------------------- preloader */
 .pre{
@@ -308,7 +322,7 @@ button{font:inherit;color:inherit}
 .band__in > div{padding:clamp(1.8rem,3.5vw,2.8rem) clamp(1.2rem,2.5vw,2rem);
   border-left:1px solid rgba(255,255,255,.12);position:relative}
 .band__in > div:first-child{border-left:0;padding-left:0}
-.band h3{font-size:1.2rem;margin-bottom:.45rem;color:#fff}
+.band h2{font-size:1.2rem;margin-bottom:.45rem;color:#fff}
 .band p{margin:0;font-size:.93rem;color:rgba(var(--on-deep-rgb),.75);max-width:34ch}
 @media (max-width:780px){
   .band__in{grid-template-columns:1fr}
@@ -492,8 +506,8 @@ button{font:inherit;color:inherit}
 .phead.is-in h1 .ln:nth-child(2) > i{transition-delay:.1s}
 .phead .lede{margin-top:1.3rem}
 .crumb{font-size:.84rem;color:var(--ink-3);margin-bottom:1.2rem}
-.crumb a{text-decoration:none;color:var(--brand)}
-.crumb a:hover{text-decoration:underline}
+.crumb a{color:var(--brand);text-decoration:underline;text-decoration-color:rgba(var(--brand-rgb),.4);text-underline-offset:.22em}
+.crumb a:hover{text-decoration-color:currentColor}
 .phead__grid{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,.78fr);
   gap:clamp(1.5rem,4vw,3.5rem);align-items:end}
 .phead__facts{border-top:var(--rail);align-self:end}
@@ -528,14 +542,15 @@ button{font:inherit;color:inherit}
 .foot{background:var(--ink);color:var(--foot);padding-block:clamp(2.6rem,4.2vw,3.6rem) 1.5rem;position:relative;overflow:hidden}
 .foot__grid{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(4,minmax(0,1fr));gap:2.2rem}
 .foot__about{margin-top:1.2rem;font-size:.93rem;max-width:34ch;color:rgba(var(--foot-rgb),.8)}
-.foot h4{font-family:var(--f-b);font-size:.88rem;font-weight:700;color:#fff;margin-bottom:1.1rem}
+.foot h3{font-family:var(--f-b);font-size:.88rem;font-weight:700;color:#fff;margin-bottom:1.1rem}
 .foot a{color:var(--foot);text-decoration:none;font-size:.93rem;transition:color .25s}
 .foot a:hover{color:var(--warm-2)}
 .foot li{margin-bottom:.62rem;font-size:.93rem;overflow-wrap:anywhere}
 .foot .brand b{color:#fff}
 .foot__note{margin-top:2rem;padding-top:1.2rem;border-top:1px solid rgba(255,255,255,.12);
-  display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;font-size:.83rem;color:rgba(var(--foot-rgb),.6)}
+  display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;font-size:.83rem;color:rgba(var(--foot-rgb),.74)}
 .foot__note p{margin:0;max-width:74ch}
+.foot__note a{font-size:inherit;font-weight:600;text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:1px}
 .foot__big{font-family:var(--f-d);font-size:clamp(1.6rem,9.4vw,8.45rem);line-height:.82;letter-spacing:-.045em;
   color:rgba(255,255,255,.075);margin-top:clamp(1.6rem,3.2vw,2.6rem);margin-bottom:-.1em;
   user-select:none;white-space:nowrap;overflow:hidden}
@@ -720,6 +735,14 @@ a.brochure:hover{border-color:var(--brand)}
 .rise[data-d="1"]{transition-delay:.1s}
 .rise[data-d="2"]{transition-delay:.2s}
 .rise[data-d="3"]{transition-delay:.3s}
+
+/* When the script never arrives, nothing waits for it: see js/boot.js. */
+html:not(.js) :is(.rise,.hero h1 .ln > i,.phead h1 .ln > i,.hero__lede,.hero__acts,.hero__meta,.hero__badge,
+  .hero__fig figure,.sym-list li){opacity:1!important;transform:none!important}
+html:not(.js) .path li::before{transform:none!important}
+html:not(.js) .tract__lit{stroke-dasharray:var(--len) 1}
+html:not(.js) .acc__panel{height:auto!important}
+html:not(.js) :is(.pre,.burger,.nav__caret){display:none}
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;

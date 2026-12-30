@@ -1,6 +1,9 @@
 # Dr. Firoz Alimohamed — website design
 
-**Live:** https://23f3000111.github.io/dr-firoz-alimohamed-websites/
+**Production (the client's site):** https://dr-firoz-alimohamed.vercel.app, until the
+client's domain is connected.
+
+**Previews of every version:** https://23f3000111.github.io/dr-firoz-alimohamed-websites/
 
 Website design for Dr. Firoz Alimohamed, consultant gastroenterologist at The
 Mombasa Hospital. Everything is a static site: open `index.html` in a browser,
@@ -36,6 +39,29 @@ Every colour on the site is in `css/theme.css`. Until the client chose, the two
 folders differed only in that file. Since the client chose blue, edit
 `site-one-blue/` directly; `site-one/` is no longer kept in step, and can be
 deleted once nobody needs the comparison.
+
+## Production on Vercel (blue)
+
+The Vercel project `dr-firoz-alimohamed` serves `site-one-blue/` only. To publish:
+
+```
+cd site-one-blue
+npx vercel deploy --prod
+```
+
+Vercel runs `build.mjs`, which turns the plain pages into `dist/`: clean addresses
+(`/about`), phone sized WebP photographs, sharing tags, structured data, the sitemap, and
+only the files the pages use. It stops if a link, a picture or the footer credit is missing.
+Keep editing the ordinary HTML pages; never edit `dist/`. `vercel.json` holds the
+security headers and caching. A new outside service (a font, a video, a chat box) must
+be added to its Content Security Policy or the browser will block it.
+
+**Connecting the domain.** Vercel, project `dr-firoz-alimohamed`, Settings, Domains, add
+the domain and copy the DNS records it shows to the registrar. Then publish once more:
+the build reads the domain from Vercel and adds the canonical address and `sitemap.xml`.
+(If the site should live on `www`, set the environment variable `SITE_URL` to that address.)
+The `.vercel.app` address tells search engines not to list it, so only the domain is found.
+Once the domain works, turn off or replace the GitHub Pages copy, so there is one site.
 
 ---
 
@@ -216,6 +242,10 @@ are a liability. Add real ones with consent when they exist.
   message. Patient names and telephone numbers pass through FormSubmit on the way.
   A hidden honeypot field turns away simple spam robots. The green version's form
   is still a demonstration that sends nothing.
+  FormSubmit was unreachable several times on 30 December 2026. When it does not answer
+  within 15 seconds the page says so and offers an email with the details already typed.
+- **Without the script (blue).** `js/boot.js` marks the page as scripted before the first
+  paint. If `main.js` fails or takes over four seconds, everything shows without animation.
 - The contact page embeds a Google map, which loads from Google when the map
   scrolls into view. A plain link to Google Maps sits beside it.
 - The sites respect `prefers-reduced-motion` and keep visible keyboard focus.
